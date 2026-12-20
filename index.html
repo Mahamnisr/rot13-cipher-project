@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ROT13 Cipher - InfoSec Project</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    margin: 0;
+    padding: 25px 12px;
+    color: #222;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px #ccc;
+}
+
+h1, h2 {
+    color: #243b70;
+}
+
+h1 {
+    text-align: center;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+}
+
+textarea {
+    width: 100%;
+    height: 110px;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #aaa;
+    border-radius: 8px;
+    font-size: 16px;
+    resize: vertical;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+}
+
+button {
+    background: #3156a3;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #19346d;
+}
+
+.output {
+    background: #f0f3fa;
+}
+
+.info {
+    text-align: left;
+    line-height: 1.7;
+    margin-top: 25px;
+}
+
+.card {
+    background: #f4f6fb;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 9px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #666;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>ROT13 CIPHER</h1>
+
+<p class="subtitle">
+Information Security Project
+</p>
+
+<div class="card">
+<h2>Encryption and Decryption Tool</h2>
+
+<label for="message"><b>Enter your message:</b></label>
+
+<textarea id="message"
+placeholder="Type your message here..."></textarea>
+
+<div class="buttons">
+<button onclick="encrypt()">Encrypt</button>
+<button onclick="decrypt()">Decrypt</button>
+<button onclick="clearText()">Clear</button>
+</div>
+
+<h3>Output:</h3>
+
+<textarea id="output" class="output"
+placeholder="Your result will appear here..."
+readonly></textarea>
+
+<div class="buttons">
+<button onclick="copyText()">Copy Output</button>
+</div>
+
+<p id="status" aria-live="polite"></p>
+</div>
+
+<div class="info">
+
+<h2>1. Introduction</h2>
+<p>
+ROT13 stands for Rotate by 13 Places.
+It is a substitution cipher that replaces
+each English alphabet letter with the letter
+13 positions ahead.
+</p>
+
+<h2>2. How Does ROT13 Work?</h2>
+<p>
+ROT13 shifts every alphabet letter by 13
+positions. For example, A becomes N,
+B becomes O, and C becomes P.
+</p>
+
+<p><b>Example:</b> HELLO becomes URYYB.</p>
+
+<p>
+The same algorithm is used for both encryption
+and decryption.
+</p>
+
+<h2>3. Algorithm</h2>
+<ol>
+<li>Take the input message.</li>
+<li>Check each character.</li>
+<li>If it is an English letter, shift it by 13 places.</li>
+<li>Keep spaces, numbers and punctuation unchanged.</li>
+<li>Display the transformed message.</li>
+</ol>
+
+<h2>4. Limitations and Drawbacks</h2>
+<ul>
+<li>ROT13 provides no real confidentiality.</li>
+<li>It uses a fixed transformation.</li>
+<li>Anyone familiar with ROT13 can reverse it.</li>
+<li>It does not protect against message modification.</li>
+</ul>
+
+<h2>5. Possible Attacks</h2>
+
+<div class="card">
+<b>Brute Force Attack</b>
+<p>
+An attacker can try the possible alphabet
+shifts. ROT13 is especially easy because
+its transformation is already fixed.
+</p>
+</div>
+
+<div class="card">
+<b>Frequency Analysis</b>
+<p>
+An attacker studies how frequently letters
+appear and can recognize patterns in the
+transformed text.
+</p>
+</div>
+
+<div class="card">
+<b>Known-Plaintext Attack</b>
+<p>
+If an attacker knows an original message
+and its ROT13 output, the substitution
+becomes immediately clear.
+</p>
+</div>
+
+<h2>6. Countermeasures</h2>
+<ul>
+<li>Do not use ROT13 to protect sensitive information.</li>
+<li>Use modern encryption such as AES-GCM for confidentiality.</li>
+<li>Use authenticated encryption to detect unauthorized changes.</li>
+<li>Protect encryption keys properly.</li>
+</ul>
+
+<h2>7. Real-Life Applications</h2>
+<ul>
+<li>Hiding spoilers in online discussions.</li>
+<li>Simple text obfuscation.</li>
+<li>Educational demonstrations of cryptography.</li>
+<li>Obscuring text that users do not want to read immediately.</li>
+</ul>
+
+<h2>8. Advantages</h2>
+<ul>
+<li>Very easy to understand.</li>
+<li>Simple implementation.</li>
+<li>Same process for encryption and decryption.</li>
+</ul>
+
+<h2>9. Conclusion</h2>
+<p>
+ROT13 is a simple substitution cipher that
+helps us understand the basic concept of
+cryptography. However, it is not suitable
+for protecting confidential information
+because it can easily be reversed.
+</p>
+
+</div>
+
+<footer>
+<p>Information Security Project | ROT13 Cipher</p>
+</footer>
+
+</div>
+
+<script>
+
+function rot13(text) {
+
+    return text.replace(/[a-zA-Z]/g, function(char) {
+
+        let code = char.charCodeAt(0);
+
+        let base = code <= 90 ? 65 : 97;
+
+        return String.fromCharCode(
+            ((code - base + 13) % 26) + base
+        );
+
+    });
+
+}
+
+function encrypt() {
+
+    let message = document.getElementById("message").value;
+
+    document.getElementById("output").value = rot13(message);
+
+    document.getElementById("status").textContent =
+        "Encryption completed!";
+
+}
+
+function decrypt() {
+
+    let message = document.getElementById("message").value;
+
+    document.getElementById("output").value = rot13(message);
+
+    document.getElementById("status").textContent =
+        "Decryption completed!";
+
+}
+
+function clearText() {
+
+    document.getElementById("message").value = "";
+
+    document.getElementById("output").value = "";
+
+    document.getElementById("status").textContent = "";
+
+}
+
+async function copyText() {
+
+    let output = document.getElementById("output");
+
+    if (!output.value) {
+        document.getElementById("status").textContent =
+            "There is no output to copy.";
+        return;
+    }
+
+    try {
+        await navigator.clipboard.writeText(output.value);
+
+        document.getElementById("status").textContent =
+            "Output copied successfully!";
+
+    } catch (error) {
+
+        output.select();
+        document.execCommand("copy");
+
+        document.getElementById("status").textContent =
+            "Copy attempted. Check your clipboard.";
+    }
+
+}
+
+</script>
+
+</body>
+</html>
